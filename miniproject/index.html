@@ -85,7 +85,6 @@
                 </tbody>
             </table>
         </section>
-
         <section id="register">
             <h2>Đăng ký Đội thi</h2>
             <form action="#" method="POST">
@@ -114,5 +113,32 @@
                         <input type="radio" id="pro" name="tier" value="professional">
                         <label for="pro" class="inline-label">Bảng Chuyên Nghiệp</label>
                     </div>
+
+                    <div class="form-group">
+                        <label>Kỹ năng nổi bật của đội (Checkbox):</label>
+                        <input type="checkbox" id="skill-frontend" name="skills" value="frontend">
+                        <label for="skill-frontend" class="inline-label">Frontend</label>
+                        
+                        <input type="checkbox" id="skill-backend" name="skills" value="backend">
+                        <label for="skill-backend" class="inline-label">Backend</label>
+                        
+                        <input type="checkbox" id="skill-ai" name="skills" value="ai">
+                        <label for="skill-ai" class="inline-label">AI / Data</label>
+                    </div>
+                </fieldset>
+
+                <div class="form-group">
+                    <label for="promo">Mã khuyến mãi (Tùy chọn):</label>
+                    <input type="text" id="promo" name="promo" placeholder="Ví dụ: TECHBUGS50">
+                </div>
+
+                <button type="submit">Xác nhận đăng ký & Tính phí</button>
+            </form>
+        </section>
+    </main>
+
+<footer>
+        <p>&copy; 2026 TechBugs Organization. Được xây dựng bởi Đội ngũ Frontend.</p>
+   </footer>     
     </body>
 </html>
