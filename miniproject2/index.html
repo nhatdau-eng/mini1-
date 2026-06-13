@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Hệ Thống POS Bán Vé Rạp Chiếu Phim</title>
+    <style>
+        :root {
+            --color-empty: #e2e8f0;
+            --color-selected: #3b82f6;
+            --color-sold: #ef4444;
+            --color-vip: #f59e0b;
+        }
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f8fafc; }
+        .container { display: flex; gap: 30px; }
+        .screen { width: 100%; height: 20px; background: #94a3b8; text-align: center; font-size: 12px; margin-bottom: 20px; border-radius: 0 0 10px 10px; color: white; }
+        .cinema-layout { flex: 2; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); }
+        .sidebar { flex: 1; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); display: flex; flex-direction: column; gap: 20px; }
+        .row { display: flex; justify-content: center; gap: 8px; margin-bottom: 8px; }
+        .seat { width: 40px; height: 40px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 12px; transition: all 0.2s; }
+        .seat.empty { background-color: var(--color-empty); color: #334155; }
+        .seat.vip { background-color: var(--color-vip); color: white; }
+        .seat.selecting { background-color: var(--color-selected); color: white; }
+        .seat.sold { background-color: var(--color-sold); color: white; cursor: not-allowed; }
+        .btn { padding: 10px 16px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; width: 100%; margin-top: 10px; }
+        .btn-primary { background: #10b981; color: white; }
+        .btn-secondary { background: #6366f1; color: white; }
+        .chart-container { margin-top: 20px; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); text-align: center; }
+        canvas { background: #f8fafc; border: 1px solid #e2e8f0; }
+    </style>
+</head>
+<body>
+
+    <h2>🍿 Kiosk POS - Hệ Thống Đặt Vé Tại Quầy</h2>
+    
+    <div class="container">
+        <div class="cinema-layout">
+            <div class="screen">MÀN HÌNH</div>
+            <div id="seating-map"></div>
+            
+            <div style="margin-top: 20px; display: flex; gap: 15px; justify-content: center; font-size: 14px;">
+                <span><button class="seat empty" style="width:20px; height:20px;"></button> Thường</span>
+                <span><button class="seat vip" style="width:20px; height:20px;"></button> VIP</span>
+                <span><button class="seat selecting" style="width:20px; height:20px;"></button> Đang chọn</span>
+                <span><button class="seat sold" style="width:20px; height:20px;"></button> Đã bán</span>
+            </div>
+        </div>
+
+        <div class="sidebar">
+            <h3>🛒 Giỏ Hàng Real-time</h3>
+            <div id="cart-details">Chưa có ghế nào được chọn.</div>
+            <hr>
+            <div><strong>Tổng tiền:</strong> <span id="total-price" style="font-size: 20px; color: #ef4444;">0</span> VNĐ</div>
+            
+            <button id="btn-checkout" class="btn btn-primary">Xác Nhận Thanh Toán</button>
+            
+            <hr>
+            <h3>⚡ Tính năng Auto-pick</h3>
+            <div style="display: flex; gap: 10px;">
+                <input type="number" id="autopick-count" min="1" max="5" value="2" style="width: 60px; padding: 5px; text-align: center;">
+                <button id="btn-autopick" class="btn btn-secondary" style="margin-top:0;">Tìm Ghế Liền Kề</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="chart-container">
+        <h3>📊 Biểu Đồ Thống Kê Doanh Thu Các Lượt Thanh Toán</h3>
+        <canvas id="revenueChart" width="800" height="250"></canvas>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
