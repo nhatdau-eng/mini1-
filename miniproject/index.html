@@ -10,6 +10,59 @@
     </style>
     </head>
     <body>
-        
+        <section id="register">
+            <h2>Đăng ký Đội thi</h2>
+            <form action="#" method="POST">
+                <fieldset>
+                    <legend>Thông tin cơ bản</legend>
+                    <div class="form-group">
+                        <label for="team-name">Tên đội thi:</label>
+                        <input type="text" id="team-name" name="team-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email liên hệ trưởng nhóm:</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="members">Số lượng thành viên (2-5):</label>
+                        <input type="number" id="members" name="members" min="2" max="5" required>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Bảng thi đấu & Kỹ năng</legend>
+                    <div class="form-group">
+                        <label>Chọn Bảng thi đấu (Radio):</label>
+                        <input type="radio" id="student" name="tier" value="student" checked>
+                        <label for="student" class="inline-label">Bảng Sinh Viên</label>
+                        <input type="radio" id="pro" name="tier" value="professional">
+                        <label for="pro" class="inline-label">Bảng Chuyên Nghiệp</label>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Kỹ năng nổi bật của đội (Checkbox):</label>
+                        <input type="checkbox" id="skill-frontend" name="skills" value="frontend">
+                        <label for="skill-frontend" class="inline-label">Frontend</label>
+                        
+                        <input type="checkbox" id="skill-backend" name="skills" value="backend">
+                        <label for="skill-backend" class="inline-label">Backend</label>
+                        
+                        <input type="checkbox" id="skill-ai" name="skills" value="ai">
+                        <label for="skill-ai" class="inline-label">AI / Data</label>
+                    </div>
+                </fieldset>
+
+                <div class="form-group">
+                    <label for="promo">Mã khuyến mãi (Tùy chọn):</label>
+                    <input type="text" id="promo" name="promo" placeholder="Ví dụ: TECHBUGS50">
+                </div>
+
+                <button type="submit">Xác nhận đăng ký & Tính phí</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 TechBugs Organization. Được xây dựng bởi Đội ngũ Frontend.</p>
     </body>
 </html>
