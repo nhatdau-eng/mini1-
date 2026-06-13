@@ -6,10 +6,113 @@
     
     <title>TechBugs Hackathon 2026</title>
     <style>
-      
+      body { font-family: system-ui, sans-serif; line-height: 1.6; margin: 0; padding: 0; background: #f9f9f9; color: #333; }
+        header { background: #1a1a1a; color: #fff; padding: 1rem 0; text-align: center; }
+        nav { background: #333; padding: 0.5rem; text-align: center; position: sticky; top: 0; }
+        nav a { color: #fff; margin: 0 15px; text-decoration: none; font-weight: bold; }
+        nav a:hover { color: #4CAF50; }
+        main { max-width: 900px; margin: 20px auto; padding: 20px; background: #fff; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        section { margin-bottom: 40px; }
+        h1, h2 { color: #1a1a1a; }
+        
+        /* Table Styles */
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: center; }
+        th { background-color: #4CAF50; color: white; }
+        .highlight { background-color: #e8f5e9; font-weight: bold; }
+
+        /* Form Styles */
+        fieldset { border: 1px solid #ccc; border-radius: 5px; padding: 20px; margin-bottom: 20px; }
+        legend { font-weight: bold; padding: 0 10px; color: #4CAF50; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: 500; }
+        .inline-label { display: inline; font-weight: normal; margin-right: 15px; }
+        input[type="text"], input[type="email"], input[type="number"] { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { background: #4CAF50; color: white; border: none; padding: 12px 20px; font-size: 16px; border-radius: 4px; cursor: pointer; width: 100%; }
+        button:hover { background: #45a049; }
+        footer { text-align: center; padding: 20px; background: #1a1a1a; color: white; margin-top: 40px; }
     </style>
     </head>
     <body>
-        
+        <header>
+        <h1>TechBugs Hackathon 2026</h1>
+        <p>Đột phá công nghệ - Kiến tạo tương lai</p>
+    </header>
+
+    <nav>
+        <a href="#home">Trang chủ</a>
+        <a href="#schedule">Lịch trình</a>
+        <a href="#register">Đăng ký</a>
+    </nav>
+    <main>
+        <section id="home">
+            <h2>Chào mừng đến với TechBugs Hackathon</h2>
+            <p>Giải đấu lập trình 48 giờ không ngủ dành cho các tài năng trẻ. Hãy lập đội, lên ý tưởng và chinh phục giải thưởng hấp dẫn!</p>
+        </section>
+
+        <section id="schedule">
+            <h2>Lịch trình 2 ngày</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Khung Giờ</th>
+                        <th>Ngày 1 (Coding Phase)</th>
+                        <th>Ngày 2 (Pitching Phase)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>08:00 - 09:30</td>
+                        <td colspan="2" class="highlight">Check-in & Lễ Khai Mạc / Khởi động ngày mới</td>
+                    </tr>
+                    <tr>
+                        <td>09:30 - 12:00</td>
+                        <td rowspan="3">Hacking Time & Mentoring 1:1<br>(Tập trung cao độ)</td>
+                        <td>Hoàn thiện sản phẩm</td>
+                    </tr>
+                    <tr>
+                        <td>12:00 - 13:30</td>
+                        <td>Ăn trưa & Nghỉ ngơi</td>
+                    </tr>
+                    <tr>
+                        <td>13:30 - 17:00</td>
+                        <td>Pitching (Thuyết trình dự án)</td>
+                    </tr>
+                    <tr>
+                        <td>17:00 - 18:00</td>
+                        <td colspan="2" class="highlight">Công bố kết quả & Lễ Bế Mạc</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="register">
+            <h2>Đăng ký Đội thi</h2>
+            <form action="#" method="POST">
+                <fieldset>
+                    <legend>Thông tin cơ bản</legend>
+                    <div class="form-group">
+                        <label for="team-name">Tên đội thi:</label>
+                        <input type="text" id="team-name" name="team-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email liên hệ trưởng nhóm:</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="members">Số lượng thành viên (2-5):</label>
+                        <input type="number" id="members" name="members" min="2" max="5" required>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Bảng thi đấu & Kỹ năng</legend>
+                    <div class="form-group">
+                        <label>Chọn Bảng thi đấu (Radio):</label>
+                        <input type="radio" id="student" name="tier" value="student" checked>
+                        <label for="student" class="inline-label">Bảng Sinh Viên</label>
+                        <input type="radio" id="pro" name="tier" value="professional">
+                        <label for="pro" class="inline-label">Bảng Chuyên Nghiệp</label>
+                    </div>
     </body>
 </html>
