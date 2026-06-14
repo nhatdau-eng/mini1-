@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechCinema OOP Core System</title>
+    <style>
+        /* Toàn bộ cấu trúc CSS tối giản, hiện đại giúp chia đôi màn hình */
+        body { font-family: system-ui, -apple-system, sans-serif; background: #f8fafc; padding: 20px; color: #1e293b; margin: 0; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 1400px; margin: 0 auto; }
+        @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+        
+        .card { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05); border: 1px solid #e2e8f0; }
+        h2 { border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; margin-top: 0; color: #4f46e5; font-size: 20px; }
+        h3 { margin-top: 20px; font-size: 16px; color: #334155; }
+        
+        .form-control { width: 100%; padding: 10px; margin: 8px 0 16px 0; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 14px; }
+        
+        /* Giao diện sơ đồ ghế */
+        .seat { width: 42px; height: 42px; border: none; border-radius: 6px; font-weight: bold; font-size: 12px; cursor: pointer; transition: all 0.2s; }
+        .status-0 { background: #cbd5e1; color: #334155; } /* Ghế Thường trống */
+        .status-0:hover { background: #94a3b8; }
+        .status-2 { background: #f59e0b; color: white; } /* Ghế VIP trống */
+        .status-2:hover { background: #d97706; }
+        .status-1 { background: #ef4444; color: white; cursor: not-allowed; opacity: 0.6; } /* Ghế đã bán */
+        
+        /* Bảng hiển thị Admin */
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+        th, td { padding: 12px 10px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+        th { background: #f8fafc; color: #64748b; font-weight: 600; }
+        .badge { background: #e0e7ff; color: #4f46e5; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h1 style="text-align: center; color: #4f46e5; margin-bottom: 30px; font-size: 26px;">🎬 TechCinema Core Engine v4.0 (OOP Architecture)</h1>
+
+    <div class="grid">
+        <div class="card">
+            <h2>🎟️ Kiosk Đặt Vé Kỹ Thuật Số</h2>
+            
+            <label><b>Chọn Phim Đang Chiếu:</b></label>
+            <select id="movie-select" class="form-control">
+                <option value="M01">Avengers: Endgame (Giá gốc: 80k)</option>
+                <option value="M02">Avatar: The Way of Water (Giá gốc: 100k)</option>
+            </select>
+
+            <label><b>Chọn Phòng Chiếu:</b></label>
+            <select id="room-select" class="form-control">
+                <option value="ROOM-01">Phòng Chiếu 1 (Hàng C là VIP)</option>
+                <option value="ROOM-02">Phòng Chiếu 2 (Hàng C là VIP)</option>
+            </select>
+
+            <label><b>Tên Khách Hàng:</b></label>
+            <input type="text" id="customer-name" class="form-control" placeholder="Nhập tên người mua vé...">
+
+            <div style="background: #1e293b; color: white; text-align: center; padding: 6px; border-radius: 4px; margin: 20px 0 12px; font-size: 12px; font-weight: bold; letter-spacing: 2px;">MÀN HÌNH CHIẾU</div>
+            
+            <div id="seating-container" style="display: flex; flex-direction: column; align-items: center; padding: 15px; background: #f1f5f9; border-radius: 8px;"></div>
+            
+            <div style="margin-top: 15px; font-size: 12px; display: flex; gap: 15px; justify-content: center; color: #475569;">
+                <span style="display: flex; align-items: center; gap: 4px;"><button class="seat status-0" style="width:16px; height:16px;" disabled></button> Ghế Thường</span>
+                <span style="display: flex; align-items: center; gap: 4px;"><button class="seat status-2" style="width:16px; height:16px;" disabled></button> Ghế VIP (+50%)</span>
+                <span style="display: flex; align-items: center; gap: 4px;"><button class="seat status-1" style="width:16px; height:16px;" disabled></button> Đã Đặt</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📊 Admin Dashboard Thống Kê</h2>
+            
+            <div style="display: flex; gap: 15px; margin-bottom: 10px;">
+                <div style="background:#f0fdf4; border-left:4px solid #10b981; padding:15px; flex:1; border-radius:4px;">
+                    <div style="font-size:12px; color:#475569; font-weight: 500;">Doanh Thu Toàn Rạp</div>
+                    <div id="report-total-rev" style="font-size:22px; font-weight:bold; color:#10b981; margin-top:4px;">0 VND</div>
+                </div>
+                <div style="background:#eff6ff; border-left:4px solid #3b82f6; padding:15px; flex:1; border-radius:4px;">
+                    <div style="font-size:12px; color:#475569; font-weight: 500;">Tổng Số Vé Đã Xuất</div>
+                    <div id="report-ticket-count" style="font-size:22px; font-weight:bold; color:#3b82f6; margin-top:4px;">0 Vé</div>
+                </div>
+            </div>
+
+            <h3>📜 Nhật Ký Giao Dịch Thời Gian Thực</h3>
+            <div style="max-height: 280px; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 6px; margin-top: 10px;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mã Vé</th>
+                            <th>Khách Hàng</th>
+                            <th>Phim</th>
+                            <th>Vị Trí</th>
+                            <th>Giá Vé</th>
+                        </tr>
+                    </thead>
+                    <tbody id="report-transactions-tbody">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+    </script>
+</body>
+</html>
